@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ niệm của chị tôi</title>
+    <style>
+        body {
+            margin: 0; padding: 20px;
+            background: #fecfef; /* Màu hồng nền đồng bộ */
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        h2 { text-align: center; color: #d63384; margin-bottom: 30px; }
+
+        /* Lưới ảnh 3 cột */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Chia 3 cột đều nhau */
+            gap: 15px; /* Khoảng cách giữa các ảnh */
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        .photo-item {
+            width: 100%;
+            aspect-ratio: 1 / 1; /* Làm ảnh thành hình vuông cho đều */
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.05); /* Phóng to nhẹ khi di chuột */
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
+        }
+
+        /* Thanh điều khiển ở dưới cùng (giống trong ảnh bạn gửi) */
+        .footer-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .footer-nav span { color: #d63384; font-size: 0.9rem; font-weight: 500; }
+
+        .btn-exit {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .btn-exit:hover { background: #d63384; }
+		
+		#lightbox {
+		position: fixed;
+		top: 0; left: 0;
+		width: 100%; height: 100%;
+		background: rgba(0, 0, 0, 0.85);
+		display: none; /* Ẩn lúc đầu */
+		justify-content: center;
+		align-items: center;
+		z-index: 1000;
+		cursor: zoom-out;
+	}
+
+	/* Ảnh khi được phóng to */
+	#lightbox img {
+		max-width: 90%;
+		max-height: 80%;
+		border-radius: 10px;
+		box-shadow: 0 0 20px rgba(255, 192, 203, 0.5);
+		transform: scale(0.5);
+		transition: transform 0.3s ease;
+	}
+
+	/* Hiệu ứng hiện ra mượt mà */
+	#lightbox.active {
+		display: flex;
+	}
+
+	#lightbox.active img {
+		transform: scale(1);
+	}
+	
+.audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 600px) {
+            .gallery { grid-template-columns: repeat(2, 1fr); } /* Điện thoại hiện 2 cột */
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Kho tàng kỷ niệm của chị gái </h2>
+	
+	<audio id="myAudio" src="fallinlove.mp3" autoplay loop muted></audio>
+
+    <button id="muteBtn" class="audio-control" onclick="toggleMute()">
+        <span id="icon">🔇</span>  
+		
+    </button>
+
+    <div class="gallery">
+        <img src="anh1.jpg" class="photo-item" alt="Kỷ niệm 1">
+        <img src="anh2.jpg" class="photo-item" alt="Kỷ niệm 2">
+        <img src="anh3.jpg" class="photo-item" alt="Kỷ niệm 3">
+        <img src="anh4.jpg" class="photo-item" alt="Kỷ niệm 4">
+        <img src="anh5.jpg" class="photo-item" alt="Kỷ niệm 5">
+        <img src="anh6.jpg" class="photo-item" alt="Kỷ niệm 6">
+        <img src="anh7.jpg" class="photo-item" alt="Kỷ niệm 7">
+        <img src="anh8.jpg" class="photo-item" alt="Kỷ niệm 8">
+        <img src="anh9.jpg" class="photo-item" alt="Kỷ niệm 9">
+        <img src="anh10.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh11.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh12.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh13.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh14.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh15.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh16.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh17.jpg" class="photo-item" alt="Kỷ niệm 9">
+		<img src="anh18.jpg" class="photo-item" alt="Kỷ niệm 9">
+    </div>
+
+    <div class="footer-nav">
+        <a href="index.html" class="btn-exit">Thoát xem kỷ niệm</a>
+    </div>
+	
+	<div id="lightbox">
+    <img src="" alt="Phóng to">
+	</div>
+	<script>
+		const lightbox = document.getElementById('lightbox');
+		const lightboxImg = lightbox.querySelector('img');
+		const photos = document.querySelectorAll('.photo-item');
+
+		// Lặp qua tất cả ảnh trong gallery
+		photos.forEach(photo => {
+			photo.addEventListener('click', () => {
+				// Lấy đường dẫn ảnh vừa nhấn
+				const imgSrc = photo.getAttribute('src');
+				lightboxImg.setAttribute('src', imgSrc);
+				// Hiện lớp phủ
+				lightbox.classList.add('active');
+			});
+		});
+
+		// Nhấn vào vùng đen hoặc ảnh phóng to để đóng lại
+		lightbox.addEventListener('click', () => {
+			lightbox.classList.remove('active');
+		});
+		
+		
+		const audio = document.getElementById('myAudio');
+        const btnText = document.getElementById('text');
+        const btnIcon = document.getElementById('icon');
+
+        function toggleMute() {
+            if (audio.muted) {
+                audio.muted = false;
+                btnText.innerText = "Tắt nhạc";
+                btnIcon.innerText = "🔊";
+            } else {
+                audio.muted = true;
+                btnText.innerText = "Bật âm thanh";
+                btnIcon.innerText = "🔇";
+            }
+        }	
+	</script>
+
+</body>
+</html>
